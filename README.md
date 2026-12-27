@@ -44,7 +44,7 @@ Most shuffles give a difference close to 0. Only 6 of the 12,870 give one as lar
 The whole analysis is a few lines of pandas and SciPy:
 
 ```python
-data = pd.read_csv("lap_shear_data.csv")
+data = pd.read_csv("../data/lap_shear_data.csv")
 area = data["width_mm"] * data["overlap_mm"]
 data["strength_MPa"] = data["max_force_N"] / area
 
@@ -56,18 +56,18 @@ stats.ttest_ind(strength_a, strength_b)
 
 | File | What it is |
 |---|---|
-| `analysis.ipynb` | the analysis, step by step |
-| `lap_shear_data.csv` | the made-up measurements |
-| `make_figures.py` | draws the figures on this page |
+| `notebooks/analysis.ipynb` | the analysis, step by step |
+| `data/lap_shear_data.csv` | the made-up measurements |
+| `scripts/make_figures.py` | draws the figures on this page |
 
 ## Run it yourself
 
 ```
-pip install pandas matplotlib scipy
-python make_figures.py
+pip install -r requirements.txt
+python scripts/make_figures.py
 ```
 
-To follow the analysis, open `analysis.ipynb` in VS Code or Jupyter and run all cells.
+To follow the analysis, open `notebooks/analysis.ipynb` in VS Code or Jupyter and run all cells.
 
 ## About
 

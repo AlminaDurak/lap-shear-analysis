@@ -1,6 +1,6 @@
 """Draw the three README figures from lap_shear_data.csv.
 
-Run from the repository folder:  python make_figures.py
+Run from the repository folder:  python scripts/make_figures.py
 The images are saved in the folder "figures".
 """
 from itertools import combinations
@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import Rectangle
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parent.parent
 OUT = HERE / "figures"
 BLUE, ORANGE, GREY, STEEL = "#0072B2", "#C04F00", "#595959", "#C9D1D9"
 COLORS = {"A": BLUE, "B": ORANGE}
@@ -29,7 +29,7 @@ plt.rcParams.update({
 
 def load_data():
     """Read the CSV and add the strength: force divided by bonded area."""
-    data = pd.read_csv(HERE / "lap_shear_data.csv")
+    data = pd.read_csv(HERE / "data" / "lap_shear_data.csv")
     area = data["width_mm"] * data["overlap_mm"]
     data["strength_MPa"] = data["max_force_N"] / area
     return data

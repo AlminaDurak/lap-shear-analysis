@@ -6,9 +6,7 @@ This small project answers that question in Python. All data are made up for pra
 
 ![Strength of all 16 specimens with mean and standard deviation per batch](figures/strength.png)
 
-**Short answer:** yes. In this data set, batch B is 10.5 % weaker than batch A, and chance is a very unlikely explanation (t-
-
-test, p = 0.00013). The broken surfaces show where to look for the cause: in batch B, the adhesive often came off the surface.
+**Short answer:** yes. In this data set, batch B is 10.5 % weaker than batch A, and chance is a very unlikely explanation (t-test, p = 0.00013). The broken surfaces show where to look for the cause: in batch B, the adhesive often came off the surface.
 
 | Batch | Specimens | Mean ± SD (MPa) |
 |---|---|---|

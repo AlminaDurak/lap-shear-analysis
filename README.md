@@ -6,7 +6,9 @@ This small project answers that question in Python. All data are made up for pra
 
 ![Strength of all 16 specimens with mean and standard deviation per batch](figures/strength.png)
 
-**Short answer:** yes. In this data set, batch B is 10.5 % weaker than batch A, and chance is a very unlikely explanation (t-test, p = 0.00013).
+**Short answer:** yes. In this data set, batch B is 10.5 % weaker than batch A, and chance is a very unlikely explanation (t-
+
+test, p = 0.00013). The broken surfaces show where to look for the cause: in batch B, the adhesive often came off the surface.
 
 | Batch | Specimens | Mean ± SD (MPa) |
 |---|---|---|
@@ -37,7 +39,28 @@ So let's try every possible way to do that. There are 12,870 of them:
 
 Most shuffles give a difference close to 0. Only 6 of the 12,870 give one as large as the measured 1.96 MPa, in either direction. The t-test in the notebook asks the same kind of question with a formula and comes to the same conclusion.
 
-**What this does not tell us:** *why* batch B is weaker. The adhesive, the surface preparation or the curing could all be the reason. That needs more lab work, not more statistics.
+The t-test does not say *why* batch B is weaker. For that, we have to look at the broken specimens.
+
+## Why is batch B weaker?
+
+A glued joint can break in two ways:
+
+- **Cohesive failure:** the crack runs through the adhesive, so both strips are still covered with it. The bond to the surface held.
+- **Adhesive failure:** the adhesive comes off one strip and leaves it bare. The bond to the surface was the weak point.
+
+Most specimens show a mix of both. So each one gets a number: how much of the bonded area failed cohesively, in percent.
+
+![Strength against cohesive failure for all 16 specimens, coloured by batch](figures/failure_pattern.png)
+
+The more cohesive the failure, the stronger the joint. Batch A failed cohesively on 92 % of the bonded area on average, batch B on only 53 %. In batch B, the adhesive came off the surface on almost half of the area.
+
+This points to the bond between adhesive and surface. In the lab, I would check three things first:
+
+1. Was the surface pretreated, if the material needs it?
+2. Was the surface cleaned properly before the adhesive was applied?
+3. Were the parts joined within the open time of the adhesive?
+
+**What this does not tell us:** which of the three it was. To find out, you would run a new test series and change these conditions on purpose.
 
 ## The code
 
@@ -56,9 +79,10 @@ stats.ttest_ind(strength_a, strength_b)
 
 | File | What it is |
 |---|---|
-| `notebooks/analysis.ipynb` | the analysis, step by step |
+| `notebooks/analysis.ipynb` | part 1: is batch B weaker? |
+| `notebooks/02_failure_patterns.ipynb` | part 2: why is it weaker? |
 | `data/lap_shear_data.csv` | the made-up measurements |
-| `scripts/make_figures.py` | draws the figures on this page |
+| `scripts/make_figures.py` | draws the first three figures on this page |
 
 ## Run it yourself
 
@@ -67,9 +91,9 @@ pip install -r requirements.txt
 python scripts/make_figures.py
 ```
 
-To follow the analysis, open `notebooks/analysis.ipynb` in VS Code or Jupyter and run all cells.
+To follow the analysis, open the two notebooks in VS Code or Jupyter and run all cells.
 
 ## About
 
-I work in an adhesives lab and built this project to learn Python for evaluating test data. I wrote the analysis in the notebook myself. 
+I work in an adhesives lab and built this project to learn Python for evaluating test data. I wrote the analysis in the notebooks myself. 
 
